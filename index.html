@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coding Club | Coordinator Application</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6fa;
+        color: #182338;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+      }
+      header {
+        background: #fff;
+        border-bottom: 1px solid #e1e6ef;
+        padding: 18px max(5%, calc((100% - 1100px) / 2));
+        font-weight: 750;
+      }
+      header span {
+        color: #52647d;
+        font-weight: 400;
+        font-size: 13px;
+        display: block;
+      }
+      main {
+        max-width: 1100px;
+        margin: 42px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 32px;
+      }
+      aside {
+        padding: 12px 0;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        letter-spacing: -1px;
+      }
+      h2 {
+        font-size: 23px;
+        margin: 0 0 8px;
+      }
+      p {
+        color: #536178;
+      }
+      small {
+        color: #536178;
+      }
+      .note {
+        background: #e8eef9;
+        padding: 16px;
+        border-radius: 12px;
+        color: #263d65;
+      }
+      .panel {
+        background: white;
+        border: 1px solid #e1e6ef;
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 8px 30px #172c5010;
+      }
+      .track {
+        height: 6px;
+        background: #e8edf5;
+        border-radius: 8px;
+        margin: 12px 0 28px;
+      }
+      .track div {
+        height: 100%;
+        background: #315dcc;
+        border-radius: 8px;
+        transition: width 0.2s;
+      }
+      .steps {
+        display: grid;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .step {
+        color: #68768c;
+      }
+      .step.active {
+        color: #234eb6;
+        font-weight: 700;
+      }
+      .step.done {
+        color: #24734e;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 18px 0 6px;
+      }
+      input:not([type="checkbox"]),
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd4e2;
+        border-radius: 8px;
+        font: inherit;
+        color: inherit;
+        background: #fff;
+      }
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus,
+      button:focus-visible {
+        outline: 3px solid #a9c0ff;
+        outline-offset: 2px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+      }
+      .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .choices label {
+        margin: 0;
+        border: 1px solid #d7dfeb;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 400;
+        cursor: pointer;
+      }
+      .choices label:has(input:checked) {
+        background: #eaf0ff;
+        border-color: #315dcc;
+      }
+      input[type="checkbox"] {
+        accent-color: #315dcc;
+      }
+      button {
+        font: inherit;
+        font-weight: 650;
+        border: 0;
+        border-radius: 9px;
+        padding: 12px 22px;
+        cursor: pointer;
+        background: #315dcc;
+        color: white;
+      }
+      button.secondary {
+        background: #edf1f7;
+        color: #23344e;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 30px;
+        border-top: 1px solid #e5e9f0;
+        padding-top: 22px;
+      }
+      .error {
+        color: #a51d30;
+      }
+      section[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      dl {
+        overflow-wrap: anywhere;
+      }
+      dt {
+        font-weight: 650;
+        margin-top: 12px;
+      }
+      dd {
+        margin: 0;
+        color: #536178;
+        white-space: pre-wrap;
+      }
+      footer {
+        text-align: center;
+        color: #68768c;
+        padding: 20px;
+        font-size: 13px;
+      }
+      @media (max-width: 720px) {
+        main {
+          grid-template-columns: 1fr;
+          margin: 18px auto;
+          gap: 12px;
+        }
+        .steps {
+          display: none;
+        }
+        .panel {
+          padding: 20px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      &lt;/&gt; Coding Club
+      <span>Government Engineering College, Sheikhpura</span>
+    </header>
+    <main>
+      <aside>
+        <small>STUDENT COORDINATOR · APPLICATION</small>
+        <h1>Build the coding culture on campus.</h1>
+        <p>
+          Bring your curiosity, skills and commitment to a community that learns
+          and builds together.
+        </p>
+        <div class="note">
+          <strong>Student Coordinator Applications</strong>
+          <p>
+            Applications will be reviewed by the Head of Department and respected faculties based on
+            coding skills and overall assessment.
+          </p>
+          <strong>Responsibility, not just a title.</strong> We value consistent
+          commitment, initiative and meaningful contributions.
+        </div>
+        <nav class="steps" id="steps" aria-label="Application steps"></nav>
+      </aside>
+      <article class="panel">
+        <div id="application">
+          <small id="progressText"></small>
+          <div
+            class="track"
+            role="progressbar"
+            aria-label="Application progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div id="bar"></div>
+          </div>
+          <form
+            id="form"
+            action="https://formspree.io/f/xyejkzgp"
+            method="POST"
+          >
+            <section>
+              <h2>Personal information</h2>
+              <p>
+                Tell us a little about yourself. * indicates a required field.
+              </p>
+              <div class="grid" id="personal"></div>
+            </section>
+            <section hidden>
+              <h2>Online profiles</h2>
+              <p>
+                Share your public professional and coding profiles. All links
+                are optional.
+              </p>
+              <div class="grid" id="profiles"></div>
+            </section>
+            <section hidden>
+              <h2>Skills & experience</h2>
+              <p>Tell us what you know and what you want to explore.</p>
+              <label>Programming languages</label>
+              <div class="choices" id="languages"></div>
+              <label for="technologies"
+                >Technologies, frameworks and tools *</label
+              ><textarea
+                id="technologies"
+                name="Technologies"
+                required
+                placeholder="e.g. React, Spring Boot, Git, or currently learning"
+              ></textarea
+              ><label>Areas of interest</label>
+              <div class="choices" id="interests"></div>
+              <label for="projects">Projects and relevant links</label
+              ><textarea id="projects" name="Projects"></textarea
+              ><label for="experience"
+                >Hackathons, contests, open-source or other experience</label
+              ><textarea id="experience" name="Experience"></textarea>
+            </section>
+            <section hidden>
+              <h2>Motivation & commitment</h2>
+              <p>Be specific and realistic. We value genuine effort.</p>
+              <div id="motivation"></div>
+              <label for="hours">Hours you can dedicate each week *</label
+              ><select id="hours" name="Weekly hours" required>
+                <option value="">Select availability</option>
+                <option>Less than 3 hours</option>
+                <option>3–5 hours</option>
+                <option>More than 5–7 hours</option>
+                <option>More than 7–10 hours</option>
+                <option>More than 10 hours</option></select
+              ><label for="contribute"
+                >Would you contribute even if not selected? *</label
+              ><select
+                id="contribute"
+                name="Contribute without position"
+                required
+              >
+                <option value="">Select an answer</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>Maybe</option>
+              </select>
+            </section>
+            <section hidden>
+              <h2>Review & submit</h2>
+              <p>
+                Check your answers before submitting. Your information will be
+                sent to the application organizer for coordinator selection.
+              </p>
+              <dl id="review"></dl>
+              <label
+                ><input
+                  type="checkbox"
+                  name="Declaration"
+                  value="Agreed"
+                  required
+                />
+                I confirm that my information is accurate and understand that
+                this role requires consistent time, effort and accountability.
+                Submission does not guarantee selection. *</label
+              >
+            </section>
+            <input
+              type="text"
+              name="_gotcha"
+              hidden
+              tabindex="-1"
+              autocomplete="off"
+            />
+            <p id="error" class="error" role="alert"></p>
+            <div class="actions">
+              <button type="button" class="secondary" id="back">Back</button
+              ><button type="button" id="next">Continue</button
+              ><button type="submit" id="submit" hidden>
+                Submit application
+              </button>
+            </div>
+          </form>
+        </div>
+        <div id="success" hidden role="status">
+          <h2>Application submitted!</h2>
+          <p>
+            Thank you for your interest in the Coding Club. Your application has
+            been received for consideration.
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer>Coding Club · GEC Sheikhpura</footer>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        form = $("form");
+      const names = [
+        "Personal information",
+        "Online profiles",
+        "Skills & experience",
+        "Motivation & commitment",
+        "Review & submit",
+      ];
+      const sections = [...form.querySelectorAll("section")];
+      let current = 0;
+      function field(
+        parent,
+        name,
+        type = "text",
+        required = false,
+        options = [],
+      ) {
+        let id =
+          "f" + document.querySelectorAll("input,select,textarea").length;
+        let wrap = document.createElement("div"),
+          label = document.createElement("label");
+        label.htmlFor = id;
+        label.textContent = name + (required ? " *" : "");
+        let el = document.createElement(
+          options.length
+            ? "select"
+            : type === "textarea"
+              ? "textarea"
+              : "input",
+        );
+        el.id = id;
+        el.name = name;
+        el.required = required;
+        if (options.length) {
+          el.add(new Option("Select an option", ""));
+          options.forEach((o) => el.add(new Option(o, o)));
+        } else if (type !== "textarea") {
+          el.type = type;
+          if (type === "url") el.placeholder = "https://";
+          if (type === "tel") {
+            el.pattern = "[+0-9 ()-]{10,16}";
+            el.title = "Enter a valid phone number";
+          }
+        }
+        wrap.append(label, el);
+        $(parent).append(wrap);
+      }
+      field("personal", "Full name", "text", true);
+      field("personal", "Branch", "text", true);
+      field("personal", "Semester", "text", true, [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+      ]);
+      field("personal", "Roll number", "text", true);
+      field("personal", "Email", "email", true);
+      field("personal", "WhatsApp number", "tel", true);
+      [
+        "LinkedIn",
+        "GitHub",
+        "LeetCode",
+        "Codeforces",
+        "CodeChef",
+        "HackerRank",
+        "GeeksforGeeks",
+        "Portfolio",
+        "Other relevant profile",
+      ].forEach((n) => field("profiles", n, "url"));
+      function choices(id, name, items) {
+        items.forEach((v) => {
+          let l = document.createElement("label"),
+            i = document.createElement("input");
+          i.type = "checkbox";
+          i.name = name;
+          i.value = v;
+          l.append(i, " " + v);
+          $(id).append(l);
+        });
+      }
+      choices("languages", "Languages", [
+        "C",
+        "C++",
+        "Java",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Go",
+        "Rust",
+        "Other",
+      ]);
+      choices("interests", "Interests", [
+        "DSA",
+        "Competitive programming",
+        "Web development",
+        "App development",
+        "AI/ML",
+        "Cybersecurity",
+        "Open source",
+        "Cloud & DevOps",
+        "System design",
+        "Other",
+      ]);
+      [
+        "Why do you want to become a student coordinator? Give a strong reason.",
+        "What specific contributions can you make?",
+        "What initiatives would you introduce?",
+        "Why should we consider you?",
+        "How will you balance academics and club responsibilities?",
+        "Describe a situation where you took initiative or demonstrated leadership.",
+      ].forEach((n, i) => field("motivation", n, "textarea", i !== 5));
+      function validate() {
+        for (const el of sections[current].querySelectorAll(
+          "input,select,textarea",
+        )) {
+          if (!el.reportValidity()) return false;
+        }
+        return true;
+      }
+      function show() {
+        sections.forEach((s, i) => (s.hidden = i !== current));
+        $("progressText").textContent = `STEP ${current + 1} OF 5`;
+        let p = (current + 1) * 20;
+        $("bar").style.width = p + "%";
+        $("bar").parentElement.setAttribute("aria-valuenow", p);
+        $("steps").replaceChildren(
+          ...names.map((n, i) => {
+            let d = document.createElement("div");
+            d.className =
+              "step " + (i === current ? "active" : i < current ? "done" : "");
+            d.textContent =
+              (i < current ? "✓" : String(i + 1).padStart(2, "0")) + "  " + n;
+            if (i === current) d.setAttribute("aria-current", "step");
+            return d;
+          }),
+        );
+        $("back").hidden = current === 0;
+        $("next").hidden = current === 4;
+        $("submit").hidden = current !== 4;
+        $("error").textContent = "";
+        if (current === 4) {
+          let data = new FormData(form),
+            review = $("review");
+          review.replaceChildren();
+          for (let key of new Set(data.keys())) {
+            if (["_gotcha", "Declaration"].includes(key)) continue;
+            let val = data.getAll(key).filter(Boolean).join(", ");
+            if (!val) continue;
+            let dt = document.createElement("dt"),
+              dd = document.createElement("dd");
+            dt.textContent = key;
+            dd.textContent = val;
+            review.append(dt, dd);
+          }
+        }
+      }
+      function move(n) {
+        current = n;
+        show();
+        document
+          .querySelector(".panel")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      $("next").onclick = () => {
+        if (validate()) move(current + 1);
+      };
+      $("back").onclick = () => move(current - 1);
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (current !== 4) {
+          if (validate()) move(current + 1);
+          return;
+        }
+        if (!validate()) return;
+        let btn = $("submit");
+        btn.disabled = true;
+        $("back").disabled = true;
+        btn.textContent = "Submitting…";
+        $("error").textContent = "";
+        try {
+          let r = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" },
+          });
+          if (!r.ok) {
+            let d = await r.json().catch(() => ({}));
+            throw Error(
+              d.errors?.map((x) => x.message).join(" ") ||
+                "Submission failed. Please try again.",
+            );
+          }
+          $("application").hidden = true;
+          $("success").hidden = false;
+          form.reset();
+        } catch (err) {
+          $("error").textContent =
+            err.message || "Unable to submit. Please check your connection.";
+        } finally {
+          btn.disabled = false;
+          $("back").disabled = false;
+          btn.textContent = "Submit application";
+        }
+      });
+      show();
+    </script>
+  </body>
+</html>
